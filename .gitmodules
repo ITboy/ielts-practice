@@ -1,0 +1,6 @@
+[submodule "ielts-practice-java"]
+	path = ielts-practice-java
+	url = git@github.com:ITboy/ielts-practice-java.git
+[submodule "ielts-practice-node"]
+	path = ielts-practice-node
+	url = git@github.com:ITboy/ielts-practice-node.git
