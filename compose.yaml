@@ -7,5 +7,36 @@ services:
       - 'MYSQL_PASSWORD=qwe123'
       - 'MYSQL_ROOT_PASSWORD=qwe123'
       - 'MYSQL_USER=prepper'
+    volumes:
+      - 'mysql-data:/var/lib/mysql'
+      - './mysql-init:/docker-entrypoint-initdb.d'
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
     ports:
       - '3306:3306'
+
+  ielts-practice-java:
+    container_name: 'ielts-practice-java'
+    build:
+      context: ./ielts-practice-java
+      dockerfile: Dockerfile
+    ports:
+      - '8080:8080'
+    depends_on:
+      mysql:
+        condition: service_healthy  # <-- important fix here
+
+
+  ielts-practice-node:
+    container_name: 'ielts-practice-node'
+    build:
+      context: ./ielts-practice-node
+      dockerfile: Dockerfile
+    ports:
+      - '5173:5173'
+
+volumes:
+  mysql-data:
